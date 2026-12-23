@@ -67,6 +67,30 @@
 	box-shadow: 0 14px 26px rgba(48, 56, 62, .25);
 }
 
+/* 터치 화면: 스크롤을 막지 않고, 누르면 통 튐 */
+@media (hover: none) {
+	.hero_sticker {
+		touch-action: manipulation;
+		cursor: pointer;
+	}
+}
+
+.hero_sticker.boing img {
+	animation: heroBoing .7s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+@keyframes heroBoing {
+	30% {
+		translate: 0 -26px;
+		rotate: -14deg;
+		scale: 1.25;
+	}
+
+	60% {
+		rotate: 10deg;
+	}
+}
+
 @keyframes heroBob {
 	50% {
 		translate: 0 -10px;

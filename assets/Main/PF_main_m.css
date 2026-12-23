@@ -453,30 +453,40 @@
 	}
 	/* ----- 취미: 흐르는 띠 ----- */
 	#hobby .hobby_flow {
-		margin-top: 20px;
+		margin-top: 24px;
+		gap: 0;
 	}
 
 	#hobby .hobby_row {
-		padding: 14px 0;
+		padding: 10px 0;
 	}
 
 	#hobby .hobby_words {
-		padding: 0;
+		padding: 2px 0;
 	}
 
 	#hobby .hobby_item {
-		width: 38vw;
-		margin-right: 10px;
-		border-radius: 12px;
+		width: 30vw;
+		margin-right: 8px;
+		border-radius: 10px;
 	}
 
+	/* 터치 화면은 올려볼 수 없으니 이름을 늘 작게 보여줌 */
 	#hobby .hobby_item span {
-		padding: 28px 10px 10px;
-		font-size: 20px;
+		padding: 22px 8px 7px;
+		font-size: 15px;
+		opacity: 1;
+		transform: none;
+	}
+
+	#hobby .hobby_item.on {
+		transform: scale(1.06);
+		box-shadow: 0 10px 20px rgba(0, 0, 0, .22);
 	}
 
 	#hobby .hobby_words p {
-		font-size: 15vw;
+		font-size: 11vw;
+		-webkit-text-stroke-width: 1px;
 	}
 
 	/* ----- 스킬 (모바일: 이미지 왼쪽 + 글씨 오른쪽, 한 줄씩) ----- */

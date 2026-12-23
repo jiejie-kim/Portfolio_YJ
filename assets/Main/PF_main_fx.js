@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     const tip = document.createElement('p');
     tip.className = 'hero_tip';
-    tip.textContent = fine.matches ? '스티커를 끌어서 옮겨 보세요' : '스티커를 손가락으로 옮겨 보세요';
+    tip.textContent = fine.matches ? '스티커를 끌어서 옮겨 보세요' : '스티커를 톡 눌러 보세요';
     box.appendChild(tip);
     banner.appendChild(box);
 
@@ -82,11 +82,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     setTimeout(function () { box.classList.add('ready'); }, calm ? 0 : 1800);
 
-    // 끌어서 옮기기
+    // 터치 화면: 끌면 스크롤이 막히니, 누르면 통 튀어 오르게
+    box.addEventListener('click', function (e) {
+      const el = e.target.closest('.hero_sticker');
+      if (!el || fine.matches) return;
+      el.classList.remove('boing');
+      void el.offsetWidth;
+      el.classList.add('boing');
+      box.classList.remove('ready');
+    });
+    box.addEventListener('animationend', function (e) {
+      const el = e.target.closest('.hero_sticker');
+      if (el && e.animationName === 'heroBoing') el.classList.remove('boing');
+    });
+
+    // 마우스로 끌어서 옮기기
     let drag = null, dx = 0, dy = 0;
     box.addEventListener('pointerdown', function (e) {
       const el = e.target.closest('.hero_sticker');
-      if (!el) return;
+      if (!el || !fine.matches) return;
       drag = el;
       const r = el.getBoundingClientRect();
       dx = e.clientX - r.left;
@@ -167,8 +181,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const vh = window.innerHeight;
 
     // 첫 화면 스티커: 마우스 가까이 오면 밀려남
-    stickers.forEach(function (s) {
+    const sy = window.scrollY;
+    stickers.forEach(function (s, i) {
       let tx = 0, ty = 0;
+      // 터치 화면: 스크롤하면 스티커마다 다른 속도로 떠올라 깊이감
+      if (!fine.matches && sy < vh * 1.5) ty = -sy * (0.12 + (i % 3) * 0.1);
       if (fine.matches && !s.el.classList.contains('drag')) {
         const r = s.el.getBoundingClientRect();
         const ex = r.left + r.width / 2 - cx, ey = r.top + r.height / 2 - cy;

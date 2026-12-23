@@ -124,10 +124,13 @@ $(document).ready(function () {
     } else {
       // 스크롤 속도와 방향
       let lastY = window.scrollY, boost = 0, flow = 1;
+      const touch = !window.matchMedia('(hover: hover)').matches;
       window.addEventListener('scroll', function () {
-        const d = window.scrollY - lastY;
+        let d = window.scrollY - lastY;
         lastY = window.scrollY;
-        if (d !== 0) flow = d > 0 ? 1 : -1;
+        // 터치 화면은 손가락 관성 때문에 방향이 자주 뒤집혀서, 방향은 그대로 두고 살짝 빨라지기만
+        if (touch) d = Math.min(Math.abs(d), 40) * 0.5;
+        else if (d !== 0) flow = d > 0 ? 1 : -1;
         boost = Math.max(-14, Math.min(14, boost + d * 0.08));
       }, { passive: true });
 
