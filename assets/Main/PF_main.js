@@ -83,50 +83,90 @@ $(document).ready(function () {
   //   $('#ssh_group .tab-content').eq($(this).index()).show();
   // });
 
-  /* ---------- 취미: 모바일에서 옆으로 넘겨보기 ---------- */
-  const hobbyMenu = document.querySelector('#hobby .hobby_menu');
-  if (hobbyMenu) {
-    const boxes = Array.from(hobbyMenu.querySelectorAll('.hobby_box'));
+  /* ---------- 취미: 흐르는 띠 ---------- */
+  // 사진 두 줄은 서로 반대로, 글자 띠는 천천히 흐름.
+  // 스크롤하면 그만큼 빨라지고, 위로 올리면 반대로 흐름. 올리거나 탭하면 그 줄이 멈춤.
+  const hobbyFlow = document.querySelector('#hobby .hobby_flow');
+  if (hobbyFlow) {
+    const tracks = Array.from(hobbyFlow.querySelectorAll('.hobby_track'));
+    const firstItems = Array.from(tracks[0].children);
 
-    // 점(몇 번째인지) 만들기 — PC에서는 CSS로 숨김
-    const dots = document.createElement('div');
-    dots.className = 'hobby-dots';
-    boxes.forEach(function (box, i) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', (i + 1) + '번째 취미 보기');
-      b.addEventListener('click', function () {
-        box.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      });
-      dots.appendChild(b);
+    // 아래 줄은 위 줄 사진을 거꾸로 복사
+    firstItems.slice().reverse().forEach(function (item) { tracks[2].appendChild(item.cloneNode(true)); });
+
+    // 복사본은 키보드·스크린리더에서 빼기
+    function quiet(el) {
+      el.setAttribute('aria-hidden', 'true');
+      el.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+      if (el.tagName === 'BUTTON') el.tabIndex = -1;
+      return el;
+    }
+    tracks[2].querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+
+    // 한 세트가 화면보다 넓어질 때까지 채운 뒤, 이어 붙일 한 세트를 더 붙임
+    const rows = tracks.map(function (track, i) {
+      const set = Array.from(track.children);
+      while (track.scrollWidth < window.innerWidth + 200) {
+        set.forEach(function (el) { track.appendChild(quiet(el.cloneNode(true))); });
+      }
+      Array.from(track.children).forEach(function (el) { track.appendChild(quiet(el.cloneNode(true))); });
+      return { track: track, row: track.parentElement, x: 0, half: 0, mult: 1, dir: i === 1 ? -1 : (i === 0 ? -1 : 1), speed: i === 1 ? 0.35 : 0.6, hold: false };
     });
-    const hint = document.createElement('span');
-    hint.className = 'hobby-hint';
-    hint.textContent = '옆으로 넘겨보세요';
-    hobbyMenu.after(dots, hint);
 
-    // 가운데에 가장 가까운 카드를 '현재'로 표시
-    function updateHobby() {
-      const mid = hobbyMenu.scrollLeft + hobbyMenu.clientWidth / 2;
-      let best = 0, min = Infinity;
-      boxes.forEach(function (box, i) {
-        const d = Math.abs(box.offsetLeft + box.offsetWidth / 2 - mid);
-        if (d < min) { min = d; best = i; }
+    function measure() { rows.forEach(function (r) { r.half = r.track.scrollWidth / 2; }); }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) {
+      rows.forEach(function (r) { r.row.classList.add('is-static'); });
+    } else {
+      // 스크롤 속도와 방향
+      let lastY = window.scrollY, boost = 0, flow = 1;
+      window.addEventListener('scroll', function () {
+        const d = window.scrollY - lastY;
+        lastY = window.scrollY;
+        if (d !== 0) flow = d > 0 ? 1 : -1;
+        boost = Math.max(-14, Math.min(14, boost + d * 0.08));
+      }, { passive: true });
+
+      // 마우스를 올린 줄은 서서히 멈춤
+      rows.forEach(function (r) {
+        r.row.addEventListener('mouseenter', function () { r.hold = true; });
+        r.row.addEventListener('mouseleave', function () { r.hold = false; });
       });
-      boxes.forEach(function (box, i) { box.classList.toggle('is-current', i === best); });
-      dots.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('on', i === best); });
+
+      let running = false;
+      function step() {
+        boost *= 0.92;
+        rows.forEach(function (r) {
+          r.mult += ((r.hold ? 0 : 1) - r.mult) * 0.08;
+          r.x += r.dir * (r.speed * flow + boost * (r.speed / 0.6)) * r.mult;
+          if (r.half) r.x = ((r.x % r.half) - r.half) % r.half;
+          r.track.style.transform = 'translate3d(' + r.x + 'px,0,0)';
+        });
+        if (running) requestAnimationFrame(step);
+      }
+      new IntersectionObserver(function (entries) {
+        const vis = entries[0].isIntersecting;
+        if (vis && !running) { running = true; requestAnimationFrame(step); }
+        if (!vis) running = false;
+      }).observe(hobbyFlow);
     }
 
-    let hobbyTick = false;
-    hobbyMenu.addEventListener('scroll', function () {
-      if (!hobbyTick) {
-        requestAnimationFrame(function () { updateHobby(); hobbyTick = false; });
-        hobbyTick = true;
+    // 터치 화면: 사진을 탭하면 그 줄이 멈추고 이름이 보임, 다시 탭하면 흐름
+    hobbyFlow.addEventListener('click', function (e) {
+      const item = e.target.closest('.hobby_item');
+      if (!item || window.matchMedia('(hover: hover)').matches) return;
+      const on = item.classList.contains('on');
+      hobbyFlow.querySelectorAll('.hobby_item.on').forEach(function (el) { el.classList.remove('on'); });
+      rows.forEach(function (r) { r.hold = false; });
+      if (!on) {
+        item.classList.add('on');
+        rows.forEach(function (r) { if (r.row.contains(item)) r.hold = true; });
       }
-    }, { passive: true });
-    window.addEventListener('resize', updateHobby);
-    window.addEventListener('load', updateHobby);
-    updateHobby();
+    });
   }
 
 

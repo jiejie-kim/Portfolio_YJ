@@ -451,107 +451,32 @@
 		margin: 0 auto;
 		text-align: center;
 	}
-	/* ----- 취미: 옆으로 넘겨보는 카드 (사진은 잘리거나 확대되지 않고 원본 비율 그대로) ----- */
-	#hobby .hobby_menu {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 12px;
-		width: 100%;
-		height: auto;
-		margin: 24px 0 0;
-		padding: 8px 13vw 12px;
-		box-sizing: border-box;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
+	/* ----- 취미: 흐르는 띠 ----- */
+	#hobby .hobby_flow {
+		margin-top: 20px;
 	}
 
-	#hobby .hobby_menu::-webkit-scrollbar {
-		display: none;
+	#hobby .hobby_row {
+		padding: 14px 0;
 	}
 
-	#hobby .hobby_box,
-	#hobby .hobby_box:hover {
-		flex: 0 0 auto;
-		margin: 0;
-		overflow: visible;
-		line-height: normal;
-		border-radius: 0;
-		position: relative;
-		scroll-snap-align: center;
-		opacity: 0.5;
-		transform: scale(0.94);
-		transition: opacity 0.35s ease, transform 0.35s ease;
-	}
-
-	/* 가운데 온 카드만 선명하게 */
-	#hobby .hobby_box.is-current {
-		opacity: 1;
-		transform: none;
-	}
-
-	#hobby .hobby_box > a {
-		display: none;
-	}
-
-	#hobby .hobby_box > img,
-	#hobby .hobby_box:hover > img {
-		display: block;
-		/* 원본 비율 그대로 화면 안에 들어오게 (잘림·확대 없음) */
-		width: auto;
-		height: auto;
-		max-width: 74vw;
-		max-height: 56vh;
-		margin: 0 auto;
-		border-radius: 16px;
-		box-shadow: none;
-	}
-
-	#hobby .hobby_box > span {
-		position: static;
-		display: block;
-		height: auto;
-		margin-top: 12px;
-		font-family: "learning-curve", sans-serif;
-		font-size: 24px;
-		line-height: 1.2;
-		text-align: center;
-		color: #30383e;
-	}
-
-	/* 몇 번째 사진인지 보여주는 점 */
-	.hobby-dots {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: 6px;
-		margin: 14px 0 0;
-	}
-
-	.hobby-dots button {
-		width: 7px;
-		height: 7px;
+	#hobby .hobby_words {
 		padding: 0;
-		border: none;
-		border-radius: 4px;
-		background: #d3d5d8;
-		cursor: pointer;
-		transition: width 0.3s ease, background 0.3s ease;
 	}
 
-	.hobby-dots button.on {
-		width: 22px;
-		background: #d94a4a;
+	#hobby .hobby_item {
+		width: 38vw;
+		margin-right: 10px;
+		border-radius: 12px;
 	}
 
-	.hobby-hint {
-		display: block;
-		margin-top: 8px;
-		font-size: 12px;
-		text-align: center;
-		color: #8a8f94;
+	#hobby .hobby_item span {
+		padding: 28px 10px 10px;
+		font-size: 20px;
+	}
+
+	#hobby .hobby_words p {
+		font-size: 15vw;
 	}
 
 	/* ----- 스킬 (모바일: 이미지 왼쪽 + 글씨 오른쪽, 한 줄씩) ----- */

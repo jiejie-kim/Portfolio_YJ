@@ -1,0 +1,329 @@
+/* =========================================================
+   메인 페이지 인터랙션 (입체감 · 사용자 반응)
+   PF_main.css 다음에 불러와서 덮어씀. JS는 PF_main_fx.js
+   ========================================================= */
+
+/* ----- 첫 화면: 손글씨 주변에 떠 있는 스티커 ----- */
+#banner {
+	position: relative;
+}
+
+.hero_stickers {
+	position: absolute;
+	inset: -40px 0 0;
+	pointer-events: none;
+	z-index: 3;
+}
+
+.hero_sticker {
+	position: absolute;
+	width: var(--s, 56px);
+	pointer-events: auto;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	opacity: 0;
+	scale: .3;
+	transition: opacity .5s, scale .7s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.hero_sticker.on {
+	opacity: 1;
+	scale: 1;
+}
+
+.hero_sticker.drag {
+	cursor: grabbing;
+	z-index: 5;
+}
+
+.hero_sticker_in {
+	will-change: transform;
+}
+
+.hero_sticker img {
+	display: block;
+	width: 100%;
+	pointer-events: none;
+	-webkit-user-drag: none;
+	border-radius: 22%;
+	box-shadow: 0 8px 18px rgba(48, 56, 62, .18);
+	animation: heroBob 4s ease-in-out infinite;
+	animation-delay: var(--d, 0s);
+	transition: scale .3s, box-shadow .3s;
+}
+
+/* 캐릭터 스티커는 그림자 대신 흰 테두리 느낌 그대로 */
+.hero_sticker.char img {
+	border-radius: 50%;
+	box-shadow: none;
+	filter: drop-shadow(0 8px 12px rgba(48, 56, 62, .18));
+}
+
+.hero_sticker:hover img,
+.hero_sticker.drag img {
+	scale: 1.15;
+	box-shadow: 0 14px 26px rgba(48, 56, 62, .25);
+}
+
+@keyframes heroBob {
+	50% {
+		translate: 0 -10px;
+		rotate: 4deg;
+	}
+}
+
+.hero_tip {
+	position: absolute;
+	right: 4%;
+	bottom: -6px;
+	margin: 0;
+	font-size: 13px;
+	color: #8a8f94;
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity .6s .8s;
+}
+
+.hero_stickers.ready .hero_tip {
+	opacity: 1;
+}
+
+/* ----- Design by Heart: 마우스·스크롤 깊이감 ----- */
+#about_box p {
+	perspective: 900px;
+}
+
+#about_box p img {
+	will-change: transform;
+	transform: translate3d(var(--px, 0), var(--py, 0), 0) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+}
+
+/* 코드 문구: 흰색으로 또렷하게 + 타자 치는 커서 */
+.about_bg h4 span.code_type {
+	color: rgba(255, 255, 255, .88);
+}
+
+.code_caret {
+	display: inline-block;
+	width: 2px;
+	height: 1.1em;
+	margin-left: 2px;
+	vertical-align: -.15em;
+	background: #fff;
+	animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* ----- About: 스크롤하면 문단 글자가 차례로 채워짐 ----- */
+.fill_word {
+	color: #c4c8cb;
+	transition: color .35s;
+}
+
+.fill_word.on {
+	color: #30383e;
+}
+
+#about_img img {
+	will-change: transform;
+	translate: 0 var(--ay, 0);
+}
+
+/* ----- Skills: 마우스 방향으로 기우는 카드 ----- */
+#skill_warp #skill_group .card {
+	transform-style: preserve-3d;
+	transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
+	will-change: transform;
+}
+
+#skill_warp #skill_group .card.tilting {
+	transition: transform .12s linear, box-shadow .5s;
+}
+
+#skill_warp #skill_group .card .skill_img {
+	transform-style: preserve-3d;
+}
+
+#skill_warp #skill_group .card .skill_img img {
+	transition: translate .5s cubic-bezier(.2, .8, .2, 1), filter .5s;
+}
+
+/* 기기 이미지가 카드 밖으로 떠오름 */
+#skill_warp #skill_group .card:hover .skill_img img {
+	translate: 0 0 60px;
+	filter: drop-shadow(0 18px 18px rgba(48, 56, 62, .25));
+}
+
+.card_glare {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	z-index: 120;
+	opacity: 0;
+	background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .55), transparent 55%);
+	transition: opacity .4s;
+}
+
+#skill_warp #skill_group .card:hover .card_glare {
+	opacity: 1;
+}
+
+/* 모바일: 카드가 화면에 들어오면 기기 이미지가 톡 튀어나옴 */
+.card.pop .skill_img img {
+	animation: cardPop .8s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+
+@keyframes cardPop {
+	from {
+		scale: .7;
+		opacity: 0;
+	}
+}
+
+/* ----- My STORy: 카드가 바뀔 때 그림이 왼쪽부터 그려지듯 나타남 ----- */
+.story-card.active p img {
+	animation: storyDraw 1.2s cubic-bezier(.65, 0, .35, 1) both;
+}
+
+@keyframes storyDraw {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+.point.active img {
+	animation: pointHop .6s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+@keyframes pointHop {
+	40% {
+		translate: 0 -12px;
+	}
+}
+
+/* ----- STRENGth: 블롭이 숨 쉬듯 일렁임 ----- */
+#card-grid li.flip-card {
+	animation: breathe 5s ease-in-out infinite;
+	animation-delay: var(--d, 0s);
+}
+
+#card-grid li.flip-card:hover {
+	animation-play-state: paused;
+}
+
+@keyframes breathe {
+	50% {
+		translate: 0 -8px;
+		scale: 1.03;
+	}
+}
+
+/* ----- 프로필: 숫자 카운터 + 경력 접기 ----- */
+.profile_stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 48px;
+	margin: 28px 0 0 6%;
+	padding: 0;
+	list-style: none;
+}
+
+.profile_stats li {
+	display: flex;
+	flex-direction: column;
+	color: #646d73;
+	font-size: 15px;
+}
+
+.profile_stats b {
+	font-family: "Urbanist", sans-serif;
+	font-style: italic;
+	font-weight: 700;
+	font-size: 56px;
+	line-height: 1;
+	color: #d94a4a;
+}
+
+.profile .exp_old {
+	display: none;
+}
+
+.profile.exp_open .exp_old {
+	display: list-item;
+	animation: expIn .4s both;
+}
+
+@keyframes expIn {
+	from {
+		opacity: 0;
+		translate: 0 -6px;
+	}
+}
+
+.exp_more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.exp_more button,
+.exp_more a {
+	font: inherit;
+	font-size: 14px;
+	color: #d94a4a;
+	background: none;
+	border: 0;
+	padding: 6px 0;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ----- 모바일 ----- */
+@media (max-width: 480px) {
+	.hero_stickers {
+		inset: -170px 0 -40px;
+	}
+
+	.hero_tip {
+		bottom: 0;
+		font-size: 12px;
+	}
+
+	.profile_stats {
+		gap: 10px 28px;
+		margin: 20px 0 0;
+		justify-content: center;
+	}
+
+	.profile_stats b {
+		font-size: 40px;
+	}
+}
+
+/* 움직임 줄이기 설정이면 모두 끔 */
+@media (prefers-reduced-motion: reduce) {
+
+	.hero_sticker img,
+	#card-grid li.flip-card,
+	.story-card.active p img,
+	.point.active img,
+	.card.pop .skill_img img,
+	.code_caret {
+		animation: none !important;
+	}
+}

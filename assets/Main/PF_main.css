@@ -1399,111 +1399,111 @@ nav li:hover .flip-vert-inner {
 	text-align: center;
 }
 
-.hobby_menu {
+/* 흐르는 띠 */
+.hobby_flow {
 	display: flex;
-	width: 90%;
-	/* margin:1% 0 1% 0; */
-	margin: 0 auto;
-	padding: 4%;
-	box-sizing: border-box;
-	height: 68vh;
-}
-
-.hobby_box {
-	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 3%;
 	overflow: hidden;
-	transition: .5s;
-	margin: 0 1%;
-	/* box-shadow: 0 20px 30px rgba(0, 0, 0, .1); */
-	line-height: 0;
-	border-radius: 10px;
 }
 
-.hobby_box>img {
-	width: 100%;
-	height: calc(100% - 10vh);
-	object-fit: cover;
-	transition: .5s;
+.hobby_row {
+	overflow: hidden;
+	padding: 20px 0;
 }
 
-.hobby_box>span {
-	color: #30383e;
-	font-size: 26px;
+.hobby_track {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+}
+
+.hobby_item {
+	flex: none;
+	position: relative;
+	width: clamp(170px, 15vw, 240px);
+	aspect-ratio: 3 / 4;
+	margin: 0 18px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	overflow: hidden;
+	background: #ddd;
+	cursor: pointer;
+	transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
+}
+
+.hobby_item img {
 	display: block;
-	text-align: center;
-	height: 10vh;
-	line-height: 25px;
-	margin-top: 20px;
-	font-family: "learning-curve", sans-serif;
-}
-
-.hobby_box:hover {
-	flex: 1 10 15%;
-}
-
-.hobby_box:hover>img {
 	width: 100%;
 	height: 100%;
-	box-shadow: 0 10px 20px rgba(0, 0, 0, .8);
+	object-fit: cover;
+	pointer-events: none;
 }
 
-@media (min-width:401px) and (max-width: 800px) {
-
-	.hobby_menu {
-		flex-direction: column;
-		padding: 2%;
-		/* display: flex; */
-		width: 100%;
-		box-sizing: border-box;
-		height: 90vh;
-		margin-bottom: 50px;
-	}
-
-	.hobby_box {
-		transition: .5s;
-		line-height: 0;
-		border-radius: 10px;
-		position: relative;
-		margin-bottom: 10px;
-	}
-
-	.hobby_box:hover {
-		flex: 1 10 50%;
-	}
-
-	.hobby_box>img {
-		width: 100%;
-		height: 100%;
-	}
-
-	.hobby_box>span {
-		color: #fff;
-		font-size: 20px;
-		height: auto;
-		position: absolute;
-		right: 20px;
-		top: 0;
-	}
-
-	.hobby_box.active {
-		flex: 100%;
-	}
-
-	.hobby_box.active>img {
-		width: 100%;
-		height: 100%;
-		box-shadow: 0 10px 20px rgba(0, 0, 0, .8);
-	}
+.hobby_item span {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 40px 14px 14px;
+	color: #fff;
+	font-family: "learning-curve", sans-serif;
+	font-size: 26px;
+	line-height: 1.05;
+	text-align: left;
+	background: linear-gradient(transparent, rgba(0, 0, 0, .6));
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity .35s, transform .45s;
 }
 
-@media (min-width:769px) and (max-width: 1024px) {
-	#hobby {
-		width: 100%;
-	}
+/* 올리거나 탭하면 커지면서 이름이 올라옴 */
+.hobby_item:hover,
+.hobby_item.on {
+	z-index: 2;
+	transform: scale(1.08) rotate(-1.5deg);
+	box-shadow: 0 18px 34px rgba(0, 0, 0, .25);
+}
 
-	.hobby_box:hover {
-		flex: 1 10 20%;
-	}
+.hobby_item:hover span,
+.hobby_item.on span,
+.hobby_item:focus-visible span {
+	opacity: 1;
+	transform: none;
+}
+
+.hobby_item:focus-visible {
+	outline: 2px solid #d94a4a;
+	outline-offset: 3px;
+}
+
+.hobby_words {
+	padding: 0;
+}
+
+.hobby_words p {
+	margin: 0;
+	padding-right: .3em;
+	white-space: nowrap;
+	font-family: "Urbanist", sans-serif;
+	font-style: italic;
+	font-weight: 700;
+	font-size: clamp(48px, 7vw, 110px);
+	line-height: 1.15;
+	color: transparent;
+	-webkit-text-stroke: 1.2px #30383e;
+}
+
+.hobby_words b {
+	color: #d94a4a;
+	-webkit-text-stroke: 0;
+}
+
+/* 움직임 줄이기 설정이면 멈추고 옆으로 넘겨보기 */
+.hobby_row.is-static {
+	overflow-x: auto;
 }
 
 /* ----- 스킬 ----- */
@@ -2371,10 +2371,4 @@ nav li:hover .flip-vert-inner {
 	#about_box > p#about_box3 {
 		transition: opacity 0.3s ease;
 	}
-}
-
-/* 취미 넘겨보기용 점·안내문은 모바일에서만 보임 */
-.hobby-dots,
-.hobby-hint {
-	display: none;
 }

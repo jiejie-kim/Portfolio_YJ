@@ -7,9 +7,11 @@
   <title>Ujin's Portfolio</title>
   <script src="assets/jquery-3.7.1.min.js"></script>
   <script src="assets/Main/PF_main.js" defer></script>
+  <script src="assets/Main/PF_main_fx.js" defer></script>
   <link rel="stylesheet" href="assets/Main/PF_main.css">
   <link rel="stylesheet" href="assets/Main/PF_main_m.css">
   <link rel="stylesheet" href="assets/common/effects.css">
+  <link rel="stylesheet" href="assets/Main/PF_main_fx.css">
   <script src="assets/common/effects.js"></script>
 
   <!--폰트-->
@@ -540,47 +542,25 @@
         <div id="hobby" class="hidden">
           <h2 class="hobby">HOBBIEs</h2>
           <h3>What I Love to Do</h3>
-          <div class="hobby_menu">
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/drowing.jpg">
-              <span>Drawing<br>& Design</span>
+          <!-- 흐르는 띠: 사진 두 줄이 반대로 흐르고 가운데로 글자 띠가 지나감 (아래 줄과 반복분은 JS가 채움) -->
+          <div class="hobby_flow">
+            <div class="hobby_row">
+              <div class="hobby_track">
+                <button type="button" class="hobby_item"><img src="images/main/hobby/drowing.jpg" alt="드로잉·디자인"><span>Drawing<br>& Design</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/exhibitions.png" alt="전시 관람"><span>Visiting<br>Exhibitions</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/book.png" alt="독서"><span>Reading</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/pho.png" alt="사진"><span>Photography</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/UIUX.png" alt="UI·UX 탐구"><span>UI & UX<br>Exploration</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/Traveling.png" alt="여행"><span>Traveling</span></button>
+                <button type="button" class="hobby_item"><img src="images/main/hobby/diving.png" alt="프리다이빙"><span>Freediving</span></button>
+              </div>
             </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/exhibitions.png">
-              <span>Visiting<br>Exhibitions</span>
+            <div class="hobby_row hobby_words" aria-hidden="true">
+              <div class="hobby_track"><p>Drawing · <b>Exhibitions</b> · Reading · <b>Photography</b> · UI&amp;UX · <b>Traveling</b> · Freediving · </p></div>
             </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/book.png">
-              <span>Reading</span>
+            <div class="hobby_row" aria-hidden="true">
+              <div class="hobby_track reverse"></div>
             </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/pho.png">
-              <span>Photography</span>
-            </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/UIUX.png">
-              <span>UI & UX<br>Exploration</span>
-            </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/Traveling.png">
-              <span>Traveling</span>
-            </div>
-
-            <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/diving.png">
-              <span>Freediving</span>
-            </div>
-
-            <!-- <div class="hobby_box"><a href="#">Culture Activities</a>
-              <img src="images/main/hobby/movie.png">
-              <span>Movie</span>
-            </div> -->
           </div>
         </div>
       </div>
