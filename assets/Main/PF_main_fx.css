@@ -212,9 +212,180 @@
 	}
 }
 
-/* ----- My STORy: 카드가 바뀔 때 그림이 왼쪽부터 그려지듯 나타남 ----- */
-.story-card.active p img {
-	animation: storyDraw 1.2s cubic-bezier(.65, 0, .35, 1) both;
+/* ----- My STORy: 스크롤하면 선이 그려지고 캐릭터가 선을 따라 이동 ----- */
+#story {
+	overflow: visible;
+}
+
+.journey {
+	position: relative;
+	height: 420vh;
+}
+
+.journey_stage {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2vh;
+	padding: 100px 6% 40px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.journey_map {
+	position: relative;
+	width: 100%;
+	max-width: 1100px;
+	height: clamp(150px, 24vh, 230px);
+	margin: 2vh auto 0;
+}
+
+.journey_map svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.journey_map .bg {
+	fill: none;
+	stroke: #d6d9db;
+	stroke-width: 2;
+	stroke-dasharray: 3 8;
+	stroke-linecap: round;
+}
+
+.journey_map .fg {
+	fill: none;
+	stroke: url(#journeyLine);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.journey_stop {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	translate: -50% -50%;
+	border-radius: 50%;
+	border: 2px solid #4152b3;
+	background: #fff;
+	cursor: pointer;
+	transition: background .3s, scale .3s;
+	z-index: 2;
+}
+
+.journey_stop::before {
+	content: "";
+	position: absolute;
+	inset: -14px;
+}
+
+.journey_stop span {
+	position: absolute;
+	top: 24px;
+	left: 50%;
+	translate: -50% 0;
+	font-family: "Urbanist", sans-serif;
+	font-style: italic;
+	font-weight: 700;
+	font-size: 14px;
+	color: #a1a6aa;
+	transition: color .3s;
+}
+
+.journey_stop.on {
+	background: #4152b3;
+}
+
+.journey_stop.on span {
+	color: #4152b3;
+}
+
+.journey_stop:hover {
+	scale: 1.3;
+}
+
+.journey_stop:focus-visible {
+	outline: 2px solid #d94a4a;
+	outline-offset: 4px;
+}
+
+.journey_rider {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: clamp(90px, 9vw, 140px);
+	translate: -50% -90%;
+	z-index: 3;
+	pointer-events: none;
+	will-change: transform;
+}
+
+.journey_rider img {
+	display: block;
+	width: 100%;
+	filter: drop-shadow(0 10px 12px rgba(48, 56, 62, .2));
+	animation: riderBob 1.4s ease-in-out infinite;
+}
+
+.journey_rider.swap {
+	animation: riderSwap .6s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+@keyframes riderBob {
+	50% {
+		translate: 0 -6px;
+		rotate: 3deg;
+	}
+}
+
+@keyframes riderSwap {
+	0% {
+		scale: .55;
+	}
+}
+
+.journey_cards {
+	display: grid;
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.journey_card {
+	grid-area: 1 / 1;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity .35s, visibility 0s .35s;
+}
+
+.journey_card.on {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity .35s;
+}
+
+.journey_card p {
+	margin: 0;
+}
+
+.journey_card img {
+	display: block;
+	width: 100%;
+	max-width: 620px;
+	margin: 0 auto;
+}
+
+.journey_card.on img {
+	animation: storyDraw 1.1s cubic-bezier(.65, 0, .35, 1) both;
 }
 
 @keyframes storyDraw {
@@ -227,13 +398,105 @@
 	}
 }
 
-.point.active img {
-	animation: pointHop .6s cubic-bezier(.3, 1.6, .5, 1);
+.journey_card dl {
+	margin: 1.5vh auto 0;
+	max-width: 620px;
 }
 
-@keyframes pointHop {
-	40% {
-		translate: 0 -12px;
+.journey_card dt {
+	font-size: 22px;
+	font-weight: 600;
+	color: #30383e;
+}
+
+.journey_card dd {
+	margin: 8px 0 0;
+	font-size: 16px;
+	line-height: 1.7;
+	color: #646d73;
+}
+
+.journey_card.on dt,
+.journey_card.on dd {
+	animation: storyUp .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.journey_card.on dd {
+	animation-delay: .1s;
+}
+
+@keyframes storyUp {
+	from {
+		opacity: 0;
+		translate: 0 14px;
+	}
+}
+
+.journey_hint {
+	position: absolute;
+	left: 50%;
+	bottom: 20px;
+	translate: -50% 0;
+	margin: 0;
+	font-size: 13px;
+	color: #8a8f94;
+	white-space: nowrap;
+	transition: opacity .4s;
+	pointer-events: none;
+}
+
+.journey_hint i {
+	display: inline-block;
+	font-style: normal;
+	animation: hintDown 1.2s ease-in-out infinite;
+}
+
+@keyframes hintDown {
+	50% {
+		translate: 0 5px;
+	}
+}
+
+@media (max-width: 800px) {
+	.journey {
+		height: 380vh;
+	}
+
+	.journey_stage {
+		padding: 110px 5% 36px;
+		gap: 1.5vh;
+	}
+
+	.journey_map {
+		height: 150px;
+	}
+
+	.journey_rider {
+		width: 84px;
+	}
+}
+
+@media (max-width: 480px) {
+	.journey_map {
+		height: 130px;
+	}
+
+	.journey_rider {
+		width: 72px;
+	}
+
+	.journey_stop span {
+		font-size: 12px;
+		top: 20px;
+	}
+
+	.journey_card dt {
+		font-size: 17px;
+	}
+
+	.journey_card dd {
+		font-size: 13.5px;
+		line-height: 1.65;
 	}
 }
 
@@ -344,8 +607,12 @@
 
 	.hero_sticker img,
 	#card-grid li.flip-card,
-	.story-card.active p img,
-	.point.active img,
+	.journey_rider img,
+	.journey_rider,
+	.journey_card.on img,
+	.journey_card.on dt,
+	.journey_card.on dd,
+	.journey_hint i,
 	.card.pop .skill_img img,
 	.code_caret {
 		animation: none !important;

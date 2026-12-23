@@ -273,6 +273,90 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
+  /* ---------- My STORy: 여정 ---------- */
+  const journey = document.getElementById('journey');
+  if (journey) {
+    const map = journey.querySelector('.journey_map');
+    const svg = map.querySelector('svg');
+    const bgPath = svg.querySelector('.bg'), fgPath = svg.querySelector('.fg');
+    const stops = Array.from(journey.querySelectorAll('.journey_stop'));
+    const jCards = Array.from(journey.querySelectorAll('.journey_card'));
+    const rider = journey.querySelector('.journey_rider');
+    const riderImg = rider.querySelector('img');
+    const hint = journey.querySelector('.journey_hint');
+    const N = jCards.length;
+    let len = 0, cur = 0, ticking = false;
+
+    // 점 다섯 개를 잇는 물결 선을 화면 크기에 맞춰 그림
+    const build = function () {
+      const w = map.clientWidth, h = map.clientHeight;
+      const pad = Math.min(50, w * 0.07), dx = (w - pad * 2) / (N - 1);
+      const P = jCards.map(function (_, i) { return [pad + dx * i, h * (i % 2 ? 0.8 : 0.45)]; });
+      let d = 'M' + P[0][0] + ' ' + P[0][1];
+      for (let i = 1; i < N; i++) {
+        const a = P[i - 1], b = P[i], m = (a[0] + b[0]) / 2;
+        d += ' C' + m + ' ' + a[1] + ' ' + m + ' ' + b[1] + ' ' + b[0] + ' ' + b[1];
+      }
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      bgPath.setAttribute('d', d);
+      fgPath.setAttribute('d', d);
+      len = fgPath.getTotalLength();
+      fgPath.style.strokeDasharray = len;
+      P.forEach(function (p, i) { stops[i].style.left = p[0] + 'px'; stops[i].style.top = p[1] + 'px'; });
+      update();
+    };
+
+    const show = function (i) {
+      if (i === cur) return;
+      cur = i;
+      riderImg.src = 'images/main/story/c-' + (i + 1) + '.png';
+      rider.classList.remove('swap');
+      void rider.offsetWidth;
+      rider.classList.add('swap');
+      jCards.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+      stops.forEach(function (s, k) { s.classList.toggle('on', k <= i); s.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    };
+
+    // 섹션을 지나가는 정도(0~1)
+    const progress = function () {
+      const r = journey.getBoundingClientRect();
+      const total = journey.offsetHeight - window.innerHeight;
+      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    };
+
+    const update = function () {
+      ticking = false;
+      if (!len) return;
+      const p = progress();
+      fgPath.style.strokeDashoffset = len * (1 - p);
+      const pt = fgPath.getPointAtLength(len * p);
+      rider.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px)';
+      show(Math.round(p * (N - 1)));
+      hint.style.opacity = p > 0.03 ? 0 : 1;
+    };
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', build);
+    window.addEventListener('load', build);
+    if (window.ResizeObserver) new ResizeObserver(build).observe(map);
+
+    // 점을 누르면 그 이야기 위치로 스크롤
+    stops.forEach(function (s, i) {
+      s.addEventListener('click', function () {
+        const total = journey.offsetHeight - window.innerHeight;
+        const top = journey.getBoundingClientRect().top + window.scrollY + total * i / (N - 1);
+        window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+      });
+    });
+
+    stops[0].classList.add('on');
+    stops[0].setAttribute('aria-current', 'step');
+    build();
+  }
+
+
   /* ---------- STRENGth: 숨 쉬는 타이밍 ---------- */
   document.querySelectorAll('#card-grid li.flip-card').forEach(function (li, i) {
     li.style.setProperty('--d', (-i * 0.6) + 's');

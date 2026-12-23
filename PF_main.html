@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ujin's Portfolio</title>
   <script src="assets/jquery-3.7.1.min.js"></script>
-  <script src="assets/Main/PF_main.js?v=20261223" defer></script>
-  <script src="assets/Main/PF_main_fx.js?v=20261223" defer></script>
-  <link rel="stylesheet" href="assets/Main/PF_main.css?v=20261223">
-  <link rel="stylesheet" href="assets/Main/PF_main_m.css?v=20261223">
+  <script src="assets/Main/PF_main.js?v=20261224b" defer></script>
+  <script src="assets/Main/PF_main_fx.js?v=20261224b" defer></script>
+  <link rel="stylesheet" href="assets/Main/PF_main.css?v=20261224b">
+  <link rel="stylesheet" href="assets/Main/PF_main_m.css?v=20261224b">
   <link rel="stylesheet" href="assets/common/effects.css">
-  <link rel="stylesheet" href="assets/Main/PF_main_fx.css?v=20261223">
+  <link rel="stylesheet" href="assets/Main/PF_main_fx.css?v=20261224b">
   <script src="assets/common/effects.js"></script>
 
   <!--폰트-->
@@ -400,25 +400,25 @@
       <div id="ssh_group">
         <div id="story" class="hidden">
 
-          <h2 class="strength">My STORy</h2>
-          <h3>Steps That Shaped Me</h3>
-
-          <div id="story-line" class="timeline-bar">
-            <div class="timeline-points" id="timelinePoints">
-              <div class="point active" data-index="0" data-cursor="view"><img src="images/main/story/c-1.png"></div>
-              <div class="point" data-index="1" data-cursor="view"><img src="images/main/story/c-2.png"></div>
-              <div class="point" data-index="2" data-cursor="view"><img src="images/main/story/c-3.png"></div>
-              <div class="point" data-index="3" data-cursor="view"><img src="images/main/story/c-4.png"></div>
-              <div class="point" data-index="4" data-cursor="view"><img src="images/main/story/c-5.png"></div>
-            </div>
-          </div>
-
-          <div class="story-wrapper tab-content active">
-
-            <div id="story-track">
-              <div class="story-card">
-                <p><img src="images/main/story/story_1.png"></p>
-                <!-- <h2>Growing Up</h2> -->
+          <div class="journey" id="journey">
+            <div class="journey_stage">
+              <h2 class="strength">My STORy</h2>
+              <h3>Steps That Shaped Me</h3>
+              <div class="journey_map">
+                <svg aria-hidden="true">
+                  <defs><linearGradient id="journeyLine" x1="0" x2="1"><stop offset="0" stop-color="#4152b3"/><stop offset=".78" stop-color="#4152b3"/><stop offset="1" stop-color="#b3a23a"/></linearGradient></defs>
+                  <path class="bg"/><path class="fg"/>
+                </svg>
+              <button type="button" class="journey_stop" data-index="0" aria-label="01 Growing Up"><span>01</span></button>
+              <button type="button" class="journey_stop" data-index="1" aria-label="02 The Beginning of Design Sense"><span>02</span></button>
+              <button type="button" class="journey_stop" data-index="2" aria-label="03 Design Journey"><span>03</span></button>
+              <button type="button" class="journey_stop" data-index="3" aria-label="04 Problem Solving"><span>04</span></button>
+              <button type="button" class="journey_stop" data-index="4" aria-label="05 UI &amp; UX"><span>05</span></button>
+                <div class="journey_rider" aria-hidden="true"><img src="images/main/story/c-1.png" alt=""></div>
+              </div>
+              <div class="journey_cards" aria-live="polite">
+              <div class="journey_card on">
+                <p><img src="images/main/story/story_1.png" alt="Growing Up"></p>
                 <dl>
                   <dt>다문화 속에서 자란 성장기</dt>
                   <dd>학창 시절 중국 유학을 통해 다양한 문화를 경험하며 자랐습니다.
@@ -426,9 +426,8 @@
                     이 경험은 다양한 사람들과 소통하고 협업하는 데에 큰 자산이 되고 있습니다.</dd>
                 </dl>
               </div>
-              <div class="story-card">
-                <p><img src="images/main/story/story_2.png"></p>
-                <!-- <h2>02.<br>The Beginning of Design Sense</h2> -->
+              <div class="journey_card">
+                <p><img src="images/main/story/story_2.png" alt="The Beginning of Design Sense"></p>
                 <dl>
                   <dt>미대 입시로 다져진 시각적 기본기</dt>
                   <dd>미술대학 입시를 준비하며 기본기부터 조형 감각,
@@ -437,9 +436,8 @@
                     만들어내는 훈련을 통해 작업의 속도와 완성도를 유지하는 방법을 배웠습니다.</dd>
                 </dl>
               </div>
-              <div class="story-card">
-                <p><img src="images/main/story/story_3.png"></p>
-                <!-- <h2>03.<br>Design Journey</h2> -->
+              <div class="journey_card">
+                <p><img src="images/main/story/story_3.png" alt="Design Journey"></p>
                 <dl>
                   <dt>디자인 공부</dt>
                   <dd>패션 전공 공부를 할때에 디자인의 흐름, 구조, 색감을
@@ -447,9 +445,8 @@
                     창의성과 함께 실제 제작을 고려한 현실적인 디자인 사고를 길러주었습니다.</dd>
                 </dl>
               </div>
-              <div class="story-card">
-                <p><img src="images/main/story/story_4.png"></p>
-                <!-- <h2>04.<br>Problem Solving</h2> -->
+              <div class="journey_card">
+                <p><img src="images/main/story/story_4.png" alt="Problem Solving"></p>
                 <dl>
                   <dt>사용자 중심의 심리학적 접근</dt>
                   <dd>심리학 전공 수업을 통해 사람의 인지 방식, 행동, 감정 반응 등을 이해하게 되었습니다.
@@ -457,9 +454,8 @@
                     디자인을 만드는 데 중요한 기반이 되었습니다.</dd>
                 </dl>
               </div>
-              <div class="story-card">
-                <p><img src="images/main/story/story_5.png"></p>
-                <!-- <h2>05.<br>User Interface & Experience</h2> -->
+              <div class="journey_card">
+                <p><img src="images/main/story/story_5.png" alt="UI &amp; UX"></p>
                 <dl>
                   <dt>UX&UI 사용자와 연결</dt>
                   <dd>키오스크 콘텐츠를 작업하면서 처음으로 UI/UX를 접하게 되었습니다.
@@ -468,7 +464,8 @@
                     그 과정을 통해 저는 어떤 일에 몰입하고 즐거움을 느끼는 사람인지, 스스로의 적성을 발견할 수 있었습니다.</dd>
                 </dl>
               </div>
-
+              </div>
+              <p class="journey_hint">스크롤하면 이야기가 이어져요 <i>↓</i></p>
             </div>
           </div>
 

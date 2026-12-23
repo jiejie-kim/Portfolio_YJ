@@ -1,9 +1,10 @@
 @media (min-width: 320px) and (max-width: 480px) {
 
 	/* 화면 밖으로 삐져나온 장식 이미지 때문에 생기는 오른쪽 여백(가로 스크롤) 막기 */
+	/* hidden 대신 clip: hidden이면 스토리의 화면 고정(sticky)이 풀려 버림 */
 	html,
 	body {
-		overflow-x: hidden;
+		overflow-x: clip;
 	}
 
 	#wrap {
@@ -300,64 +301,6 @@
 		text-align: center;
 	}
 
-	.timeline-bar {
-		margin: 0 auto;
-		z-index: 1;
-		margin-bottom: 5%;
-	}
-
-	.timeline-points {
-		width: 250px;
-		margin-left: -20%;
-		display: flex;
-		z-index: 2;
-	}
-
-	#timelinePoints .point img {
-		width: 100%;
-		margin: 0 auto;
-	}
-
-	.story-card {
-		flex: 0 0 clamp(450px, 120px, 380px);
-		border-radius: 16px;
-		transition: transform 0.4s ease, background 0.3s ease, opacity 0.3s;
-	}
-
-	.story-card dl {
-		width: 50%;
-		margin-left: 20%;
-		color: rgb(168, 168, 168);
-	}
-	
-	.story-card dl dt {
-		font-size: 18px;
-		margin-top: 5%;
-		margin-bottom: 2%;
-	}
-	
-	.story-card dd {
-		font-size: 12px;
-		line-height: 20px;
-		color: #777;
-		margin-bottom: 2%;
-	}
-	
-	.story-card.active dl {
-		width: 60%;
-	}
-	
-	.story-card.active dl dt {
-		font-size: 20px;
-		font-weight: 500;
-		color: #30383e;
-	}
-	
-	.story-card.active dd {
-		font-size: 14px;
-		line-height: 28px;
-		color: #555;
-	}
 
 	/*----장점----*/
 	#strength { 
